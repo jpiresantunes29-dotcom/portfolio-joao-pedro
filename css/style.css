@@ -780,8 +780,8 @@ a { color: inherit; }
   min-height: 140px;
 }
 
-.contact-grid .form-group:last-child {
-  grid-column: 1 / -1;
+.contact-form > .form-group {
+  margin-bottom: 24px;
 }
 
 .contact-btn {
@@ -1250,5 +1250,69 @@ a { color: inherit; }
     align-items: center;
     text-align: center;
     gap: 16px;
+  }
+}
+
+/* Competências */
+.competencias {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 40px;
+  border-top: 1px solid var(--border);
+}
+
+.competencias li {
+  position: relative;
+  padding: 18px 0 18px 22px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.competencias li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Linha de IA abaixo das tecnologias */
+.tech-ia {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-mid);
+  letter-spacing: 0.04em;
+}
+
+.tech-ia span {
+  display: inline-block;
+  margin-right: 12px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .competencias {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .competencias {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-ia span {
+    display: block;
+    margin: 0 0 6px;
   }
 }
